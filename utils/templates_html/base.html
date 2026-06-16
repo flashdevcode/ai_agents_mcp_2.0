@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ title }}</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script>tailwind.config={theme:{extend:{colors:{primary:'{{ primary_color }}',secondary:'{{ secondary_color }}'}}}}</script>
+<style>
+*{font-family:'Inter',sans-serif}
+.scroll-smooth{scroll-behavior:smooth}
+.fade-up{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.4,0,.2,1)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.gradient-text{background:linear-gradient(135deg,{{ primary_color }},{{ secondary_color }});-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+</style>
+</head>
+<body class="bg-gray-50 scroll-smooth">
+<nav class="fixed top-0 w-full bg-white/80 backdrop-blur-lg z-50 border-b border-gray-100" x-data="{open:false,scrolled:false}" x-init="window.addEventListener('scroll',()=>scrolled=window.scrollY>20)" :class="scrolled?'shadow-sm':''">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+<a href="#" class="font-bold text-xl text-gray-900">{{ title }}</a>
+<div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+<a href="#features" class="hover:text-gray-900 transition">Features</a>
+<a href="#about" class="hover:text-gray-900 transition">About</a>
+<a href="#testimonials" class="hover:text-gray-900 transition">Reviews</a>
+<a href="#contact" class="hover:text-gray-900 transition">Contact</a>
+<a href="#contact" class="px-5 py-2 rounded-full text-white text-sm font-semibold hover:opacity-90 transition" style="background:linear-gradient(135deg,{{ primary_color }},{{ secondary_color }})">Get Started</a>
+</div>
+<button class="md:hidden p-2" @click="open=!open">
+<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="open?'M6 18L18 6M6 6l12 12':'M4 6h16M4 12h16M4 18h16'"/></svg>
+</button>
+</div>
+<div x-show="open" x-transition class="md:hidden bg-white border-b px-4 pb-4">
+<a href="#features" class="block py-3 text-gray-600" @click="open=false">Features</a>
+<a href="#about" class="block py-3 text-gray-600" @click="open=false">About</a>
+<a href="#testimonials" class="block py-3 text-gray-600" @click="open=false">Reviews</a>
+<a href="#contact" class="block py-3 text-gray-600" @click="open=false">Contact</a>
+</div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<footer class="bg-gray-900 text-gray-400 py-16 px-4">
+<div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-10 mb-12">
+<div class="md:col-span-2">
+<h3 class="text-white font-bold text-lg mb-3">{{ title }}</h3>
+<p class="text-sm leading-relaxed">Building amazing digital experiences for our clients.</p>
+</div>
+<div>
+<h4 class="text-white font-semibold text-sm mb-4">Product</h4>
+<ul class="space-y-2 text-sm"><li><a href="#features" class="hover:text-white transition">Features</a></li><li><a href="#" class="hover:text-white transition">Pricing</a></li><li><a href="#" class="hover:text-white transition">Docs</a></li></ul>
+</div>
+<div>
+<h4 class="text-white font-semibold text-sm mb-4">Company</h4>
+<ul class="space-y-2 text-sm"><li><a href="#about" class="hover:text-white transition">About</a></li><li><a href="#contact" class="hover:text-white transition">Contact</a></li><li><a href="#" class="hover:text-white transition">Privacy</a></li></ul>
+</div>
+</div>
+<div class="max-w-6xl mx-auto border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+<p>&copy; 2025 {{ title }}. All rights reserved.</p>
+<div class="flex gap-5">
+<a href="#" class="hover:text-white transition">Twitter</a>
+<a href="#" class="hover:text-white transition">GitHub</a>
+<a href="#" class="hover:text-white transition">LinkedIn</a>
+</div>
+</div>
+</footer>
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
